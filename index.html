@@ -1,426 +1,242 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Jingyu Huang's software engineering portfolio: AI agent systems at Super Amplify, the NoteMap AI iOS app, backend engineering, and full-stack projects." />
-  <title>Jingyu (Alex) Huang | Software Engineer &amp; AI Agent Systems</title>
-  <script>
-    document.documentElement.classList.remove("no-js");
-    document.documentElement.classList.add("js");
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jingyu (Jeremy) Huang | Software Engineer</title>
+  <meta name="description" content="Jeremy Huang is a Chicago-based software engineer and University of Chicago MS in Computer Science graduate. Explore his iOS and macOS apps, backend services, and AI agents.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Jingyu (Jeremy) Huang | Software Engineer">
+  <meta property="og:description" content="Native Apple apps, backend engineering, and AI agents. Explore projects, experience, and résumés.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261222c">
+  <script src="portfolio.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Jingyu Huang","alternateName":"Jeremy Huang","jobTitle":"Software Engineer","alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Chicago"},{"@type":"CollegeOrUniversity","name":"Central South University"}],"sameAs":["https://github.com/ylwhale","https://www.linkedin.com/in/jingyuhuang28/"]}
   </script>
-  <style>
-    html.no-js .reveal{
-      opacity:1 !important;
-      transform:none !important;
-      transition:none !important;
-    }
-    /* Critical inline styles so newer sections still look correct even if an older styles.css is cached */
-    .eyebrow{
-      margin:0 0 8px;
-      font-size:12px;
-      font-weight:700;
-      letter-spacing:1.2px;
-      text-transform:uppercase;
-      color:#4f46e5;
-    }
-    .accent-text{ color:#4f46e5; font-weight:700; }
-    .featured-card{ border-color:rgba(79,70,229,0.16); box-shadow:0 14px 34px rgba(79,70,229,0.12); }
-    .tag,.status-pill{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      border-radius:999px;
-      padding:6px 10px;
-      font-size:12px;
-      font-weight:700;
-    }
-    .tag{ margin-bottom:10px; background:rgba(79,70,229,0.10); color:#4f46e5; }
-    .status-pill{ background:rgba(16,185,129,0.12); color:#047857; white-space:nowrap; }
-    .project-spotlight{ padding:22px; }
-    .spotlight-head{
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap:16px;
-      margin-bottom:10px;
-    }
-    .meta-title{
-      margin:0 0 10px;
-      font-size:13px;
-      font-weight:700;
-      color:#111827;
-      opacity:0.88;
-      text-transform:uppercase;
-      letter-spacing:0.8px;
-    }
-    .stack-block,.goal-box{ margin-top:18px; }
-    .chips{ display:flex; flex-wrap:wrap; gap:10px; }
-    .chips span{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      padding:8px 12px;
-      border-radius:999px;
-      border:1px solid rgba(17,24,39,0.08);
-      background:rgba(255,255,255,0.72);
-      font-size:13px;
-      color:#111827;
-    }
-    .feature-grid{
-      margin-top:18px;
-      display:grid;
-      grid-template-columns:repeat(2, minmax(0, 1fr));
-      gap:14px;
-    }
-    .feature-item{
-      padding:14px;
-      border-radius:16px;
-      background:rgba(255,255,255,0.55);
-      border:1px solid rgba(17,24,39,0.07);
-    }
-    .goal-box{
-      padding:16px;
-      border-radius:16px;
-      background:rgba(79,70,229,0.06);
-      border:1px solid rgba(79,70,229,0.08);
-    }
-    @media (max-width: 720px){
-      .spotlight-head{ flex-direction:column; }
-      .feature-grid{ grid-template-columns:1fr; }
-    }
-  </style>
-  <link rel="stylesheet" href="styles.css?v=20260925" />
 </head>
-
-<body>
-  <div class="bg-orb orb1"></div>
-  <div class="bg-orb orb2"></div>
-  <div class="bg-orb orb3"></div>
-
-  <header class="container header reveal reveal--top">
-    <div class="header-left">
-      <p class="eyebrow">Software Engineer · AI Agent Systems</p>
-      <h1>Jingyu (Alex) Huang</h1>
-      <p class="subtitle">Computer Science master’s student at the University of Chicago. I build AI-powered products across <span class="accent-text">agent systems, native apps, and backend services.</span></p>
-      <p class="hero-note">Most recently, I developed macOS and iOS experiences for AI agents at Super Amplify. My work spans reliable agent workflows, permission-controlled desktop tools, and evidence-grounded AI applications such as NoteMap AI.</p>
-
-      <nav class="nav">
-        <button
-          class="menu-btn"
-          id="menuBtn"
-          type="button"
-          aria-label="Open menu"
-          aria-expanded="false"
-          aria-controls="siteNav"
-        >
-          <span class="menu-icon" aria-hidden="true"></span>
-        </button>
-
-        <div class="nav-backdrop" id="navBackdrop" hidden></div>
-
-        <div class="links" id="siteNav">
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#notemap">NoteMap AI</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-          <a href="https://github.com/ylwhale" target="_blank" rel="noreferrer">GitHub</a>
-        </div>
+<body id="top">
+  <a href="#main" class="skip">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6 8.5 6.5L20.5 6"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5L13.5 2Zm0 0v6.5H20M8 13h8m-8 4h6"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.7-8 12-8 12S4 15.7 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.8-.25.8-.56v-2.16C5.9 21.29 5.21 19.2 5.21 19.2c-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.26 3.39.97.1-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.12-3.08 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.83 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.61.24 2.79.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.45-2.72 5.43-5.3 5.72.42.36.78 1.08.78 2.18v3.18c0 .31.22.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M3 1.5h18q1.5 0 1.5 1.5v18q0 1.5-1.5 1.5H3q-1.5 0-1.5-1.5V3q0-1.5 1.5-1.5ZM6.15 4.4a1.78 1.78 0 1 0 .01 3.56 1.78 1.78 0 0 0-.01-3.56ZM4.6 9.3v10h3.1v-10H4.6Zm5 0v10h3.1v-5.1c0-1.36.27-2.51 1.9-2.51 1.55 0 1.63 1.44 1.63 2.6v5.01h3.12v-5.5c0-2.7-.59-4.77-3.74-4.77-1.52 0-2.56.83-2.98 1.62h-.04V9.3H9.6Z"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.7 5.8-6.2 6.2 6.2 6.2"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.3 5.8 6.2 6.2-6.2 6.2"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 4.5Q15 2 12.5 2h-8Q2 2 2 4.5v8Q2 15 4.5 15"/></symbol>
+    </defs>
+  </svg>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a href="#top" class="mark" aria-label="Jeremy Huang, home">JH<span>.</span></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
-    </div>
-
-    <div class="header-right">
-      <img class="avatar float" src="assets/my_photo.jpg" alt="Portrait of Jingyu Huang" width="170" height="170" />
+      <details class="resumes">
+        <summary><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>Résumé<svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="resume-list">
+          <p>One-page résumés · PDF</p>
+          <a href="resumes/Jingyu_Huang_Mobile.pdf" target="_blank" rel="noopener"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>iOS &amp; macOS</a>
+          <a href="resumes/Jingyu_Huang_Backend.pdf" target="_blank" rel="noopener"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>Backend &amp; cloud</a>
+          <a href="resumes/Jingyu_Huang_AI_Agents.pdf" target="_blank" rel="noopener"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg>AI agents</a>
+        </div>
+      </details>
+      <button class="menu round" hidden type="button" aria-expanded="false" aria-label="Open navigation" aria-controls="navigation"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </header>
-
-  <main class="container">
-    <section id="experience" class="section reveal">
-      <div class="section-title">
-        <h2>Experience</h2>
-        <p class="muted">Building software that connects AI capabilities to dependable, usable products.</p>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="wrap introduction">
+        <div class="intro-text">
+          <div class="city"><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg>Chicago, IL</div>
+          <h1 id="hero-name">Jeremy Huang</h1>
+          <p class="role">Software Engineer</p>
+          <p class="profile">I build backend services, mobile apps, and AI&nbsp;agents.</p>
+          <div class="actions">
+            <a class="primary" href="mailto:jyhuang28@uchicago.edu"><svg class="icon mail" aria-hidden="true"><use href="#i-mail"/></svg>Get in touch</a>
+            <a href="https://github.com/ylwhale" target="_blank" rel="me noopener noreferrer"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+            <a href="https://www.linkedin.com/in/jingyuhuang28/" target="_blank" rel="me noopener noreferrer"><svg class="icon linkedin" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <img src="assets/jeremy-huang.webp" width="1200" height="1600" fetchpriority="high" alt="Jingyu (Jeremy) Huang in front of the Statue of Liberty">
+        </div>
       </div>
-
-      <article class="card card--wide experience-spotlight">
-        <div class="spotlight-head">
-          <div>
-            <p class="eyebrow">Super Amplify · July–September 2026</p>
-            <h3>Software Development Engineer Intern — AI Agent Systems</h3>
-          </div>
-          <span class="status-pill">Recent internship</span>
-        </div>
-
-        <p class="experience-lead">Developed native SwiftUI applications for macOS and iOS/iPadOS that bring AI chat, agent workflows, and coding tools into a connected product experience.</p>
-
-        <div class="feature-grid" aria-label="Super Amplify engineering contributions">
-          <div class="feature-item">
-            <h4>Native AI experiences</h4>
-            <p>Integrated streaming chat, model selection, file and media capture, and agent workflows with platform APIs across desktop and mobile.</p>
-          </div>
-          <div class="feature-item">
-            <h4>Reliable agent execution</h4>
-            <p>Implemented conversation synchronization and execution states for approvals, resuming, cancellation, and recovery.</p>
-          </div>
-          <div class="feature-item">
-            <h4>AI coding workspace</h4>
-            <p>Built project-aware tools for bounded local context, file inspection and edits, shell sessions, Git workflows, and code review.</p>
-          </div>
-          <div class="feature-item">
-            <h4>Permissioned automation</h4>
-            <p>Worked on desktop and browser automation with per-app permissions, action checkpoints, and protections for sensitive fields.</p>
-          </div>
-        </div>
-
-        <div class="stack-block">
-          <p class="meta-title">Areas of work</p>
-          <div class="chips" aria-label="Super Amplify areas of work">
-            <span>SwiftUI</span><span>macOS &amp; iOS</span><span>AI agents</span><span>Agent execution</span><span>Context retrieval</span><span>Computer use</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="card backend-background">
-        <h3>Backend Engineering</h3>
-        <p>I have several years of backend development experience in enterprise software, building and maintaining Java and Python services, REST APIs, database-backed business workflows, and integrations for long-running production systems.</p>
-      </article>
     </section>
-
-    <section id="projects" class="section reveal">
-      <div class="section-title">
-        <h2>Projects</h2>
-        <p class="muted">Selected work in grounded AI, native iOS experiences, and cloud-backed applications.</p>
+    <section id="projects" class="wrap block projects" aria-labelledby="project-title">
+      <div class="section-head">
+        <h2 id="project-title">Selected projects</h2>
+        <div class="controls" hidden>
+          <button class="round" type="button" aria-label="Previous project" aria-controls="project-list"><svg class="icon prev" aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button class="round" type="button" aria-label="Next project" aria-controls="project-list"><svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
       </div>
-
-      <article id="notemap" class="card card--wide project-spotlight featured-card">
-        <div class="spotlight-head">
-          <div>
-            <p class="eyebrow">Featured Project · 2026</p>
+      <div id="project-list" class="project-list">
+        <article class="project" id="notemap">
+          <img class="cover" src="assets/notemap.svg" alt="Illustration of a map with pinned notes on an iPhone" width="760" height="432">
+          <div class="project-copy">
+            <p class="category">iOS development</p>
             <h3>NoteMap AI</h3>
-          </div>
-          <a class="project-cta" href="https://github.com/ylwhale/NoteMapAI" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-        </div>
-
-        <p class="experience-lead">An offline-first SwiftUI app that helps people capture notes, find relevant evidence, and turn grounded answers into reusable plans.</p>
-
-        <div class="feature-grid" aria-label="NoteMap AI project features">
-          <div class="feature-item">
-            <h4>Capture and organize</h4>
-            <p>Save notes with tags and optional location context, then browse the library through search, filters, and a map.</p>
-          </div>
-          <div class="feature-item">
-            <h4>Retrieve before generating</h4>
-            <p>Find relevant excerpts across the note library and show the selected evidence before an AI answer is generated.</p>
-          </div>
-          <div class="feature-item">
-            <h4>Ground answers in sources</h4>
-            <p>Validate source IDs, exact quotes, and concrete claims; keep responses that fail the grounding checks clearly marked as unverified.</p>
-          </div>
-          <div class="feature-item">
-            <h4>Make insights reusable</h4>
-            <p>Save source-linked plans and capture information through iOS sharing, widgets, and Shortcuts integrations.</p>
-          </div>
-        </div>
-
-        <div class="stack-block">
-          <p class="meta-title">Built with</p>
-          <div class="chips" aria-label="NoteMap AI technology stack">
-            <span>SwiftUI</span><span>Swift</span><span>On-device retrieval</span><span>NaturalLanguage</span><span>OpenAI Responses API</span><span>Keychain</span>
-          </div>
-        </div>
-      </article>
-
-      <div class="grid supporting-projects">
-        <article class="card reveal">
-          <h3>RadioAtlas</h3>
-          <p>A SwiftUI iOS app that lets users explore a curated world of places and radio stations through a full-screen map, live streams, offline audio, and personalized pin content.</p>
-          <p class="meta">Tech: Swift, SwiftUI, MapKit, AVFoundation, AVKit, Alamofire</p>
-          <div class="card-links">
-            <a href="#radioatlas">Details</a>
-            <a href="https://github.com/ylwhale" target="_blank" rel="noreferrer">GitHub</a>
+            <p>Find notes by place or meaning, then ask a question and trace the answer back to the original notes.</p>
+            <p class="stack">SwiftUI · MapKit · NaturalLanguage</p>
+            <details>
+              <summary>Project details <svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="study">
+                <h4>Choosing what the model sees</h4>
+                <p>I combined keyword and fuzzy matching with on-device semantic search. You can review the matching passages before asking a question. Only the excerpts you select and the question context go to the model.</p>
+                <h4>Protecting saved notes</h4>
+                <p>I built a shared inbox for widgets, Shortcuts, and the iOS share sheet. If one incoming note is malformed, the app isolates it and saves the rest. Atomic writes protect existing notes during an interrupted save.</p>
+                <p>I covered these workflows with 61 unit, service, and privacy tests and 5 end-to-end UI tests.</p>
+                <a class="source" href="https://github.com/ylwhale/NoteMapAI" target="_blank" rel="noopener noreferrer"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
+              </div>
+            </details>
           </div>
         </article>
-
-        <article class="card reveal">
-          <h3>AWS Annotation Application</h3>
-          <p>A cloud-backed web app for uploading files, submitting annotation jobs, and checking job status through a Flask interface.</p>
-          <p class="meta">Tech: Python, Flask, Amazon S3, DynamoDB, EC2</p>
-          <div class="card-links">
-            <a href="https://github.com/ylwhale" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+        <article class="project" id="mysterious-castle">
+          <img class="cover" src="assets/mysterious-castle.webp" alt="The player facing a wizard in a glowing chamber in Mysterious Castle" width="647" height="670">
+          <div class="project-copy">
+            <p class="category">AI agents</p>
+            <h3>Mysterious Castle</h3>
+            <p>Talk to five characters in a 3D role-playing game. A local language model generates dialogue entirely offline.</p>
+            <p class="stack">Python · LangGraph · llama.cpp · Godot</p>
+            <details>
+              <summary>Project details <svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="study">
+                <img src="assets/castle-dialogue.webp" width="1600" height="900" alt="In-game conversation with Sir Aldric in the castle courtyard">
+                <h4>Keeping characters in the story</h4>
+                <p>I used LangGraph to classify player intent and filtered story passages by character and quest progress. A local Qwen3.5-4B model runs through llama.cpp. BGE embeddings and FAISS returned a supporting passage in the top three results for 65 of 87 answerable questions. BM25 did so for 50.</p>
+                <h4>Deciding what the game can change</h4>
+                <p>The model proposes actions, and game rules check each one before updating quests or inventory. On 103 test inputs, the model alone allowed 72 unauthorized changes. The full workflow allowed none.</p>
+                <a class="source" href="https://github.com/ylwhale/GenAI_FinalProject_MysteriousCastle" target="_blank" rel="noopener noreferrer"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
+              </div>
+            </details>
           </div>
         </article>
-
+        <article class="project" id="aws-annotation">
+          <img class="cover" src="assets/aws.svg" alt="Illustration of connected storage and database services on AWS" width="760" height="432">
+          <div class="project-copy">
+            <p class="category">Backend &amp; cloud</p>
+            <h3>AWS Annotation App</h3>
+            <p>Upload a file, submit it for annotation, and check the job’s status from a Flask web app.</p>
+            <p class="stack">Python · Flask · EC2 · S3 · DynamoDB</p>
+            <details>
+              <summary>Project details <svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="study">
+                <h4>From upload to status check</h4>
+                <p>I built the Flask interface for submitting annotation jobs and checking their progress. The application runs on Amazon EC2 and uses the AWS SDK for Python to work with storage and job records.</p>
+                <h4>Separating files from job records</h4>
+                <p>Amazon S3 stores the uploaded files. DynamoDB holds each job’s metadata and status, so the application can look up progress without downloading the uploaded file.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article class="project" id="radioatlas">
+          <img class="cover" src="assets/radioatlas.svg" alt="Illustration of radio waves crossing a globe" width="760" height="432">
+          <div class="project-copy">
+            <p class="category">iOS development</p>
+            <h3>RadioAtlas</h3>
+            <p>Explore 54 live radio stations across 28 countries on a map, or listen to offline audio from nine places.</p>
+            <p class="stack">SwiftUI · MapKit · AVFoundation</p>
+            <details>
+              <summary>Project details <svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="study">
+                <h4>Listening while exploring</h4>
+                <p>I built a map and a list that share a persistent mini player. Listeners can move between live radio and bundled tracks, keep listening in the background, and revisit recent stations.</p>
+                <h4>Personalizing the map</h4>
+                <p>Listeners can add custom pins, choose a sound for each place, and attach photos or videos. The first attachment becomes the pin thumbnail. The app remembers favorites, pins, and map settings between launches.</p>
+              </div>
+            </details>
+          </div>
+        </article>
       </div>
     </section>
-
-    <section id="radioatlas" class="section reveal">
-      <div class="section-title">
-        <h2>More on RadioAtlas</h2>
-        <p class="muted">A SwiftUI app that turns map exploration, live radio, and personal media into one listening experience.</p>
-      </div>
-
-      <div class="card card--wide project-spotlight">
-        <div class="spotlight-head">
+    <section class="wrap block ruled" id="experience" aria-labelledby="work-title">
+      <h2 id="work-title">Experience</h2>
+      <div class="timeline">
+        <article>
+          <div class="when">Jul 2026 – Sep 2026<span>Chicago, IL</span></div>
           <div>
-            <p class="eyebrow">iOS App</p>
-            <h3>A map-first listening experience</h3>
+            <h3>Super Amplify</h3>
+            <p class="job">Software Development Engineer Intern · AI Agent Systems</p>
+            <p>I built SwiftUI apps for iPhone, iPad, and Mac and submitted 16+ builds. I added streaming chat, file attachments, and task approvals so users could work with AI agents across devices.</p>
+            <p>I built eight REST endpoints with TypeScript and Next.js. Saving request IDs let the app reconnect to a task after an outage. MySQL locks and idempotency keys prevented duplicate runs when requests overlapped.</p>
+            <details class="more"><summary>Engineering details <svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <p>On macOS, I built a sandboxed service that ranked up to 2,000 files in approved folders without network access. It selected excerpts from at most eight files per prompt. A file check blocked edits if the file had changed since review.</p>
+              <p>I wrote 41 automated tests covering task recovery, concurrent saves, attachment access, and Apple push notifications.</p>
+            </details>
           </div>
-          <span class="status-pill">iOS project</span>
-        </div>
-
-        <p>
-          RadioAtlas is a SwiftUI iOS app that lets users explore <strong>9 curated places</strong> and <strong>54 radio stations across 28 countries</strong>
-          through a full-screen, map-first interface. It combines live radio streams for stations with bundled offline audio for places,
-          so users can move between geographic exploration, ambient listening, and music playback in one polished experience.
-        </p>
-
-        <div class="stack-block">
-          <p class="meta-title">Project snapshot</p>
-          <div class="chips" aria-label="RadioAtlas project highlights">
-            <span>54 stations</span>
-            <span>28 countries</span>
-            <span>9 curated places</span>
-            <span>Live + offline audio</span>
-            <span>Background playback</span>
-            <span>Persistent personalization</span>
+        </article>
+        <article>
+          <div class="when">Jul 2025 – Aug 2025<span>Beijing, China</span></div>
+          <div>
+            <h3>Yading Information Technology</h3>
+            <p class="job">Software Engineer Intern</p>
+            <p>I built Java APIs for hospital cost and performance reports. My Python services validated each expense before adding it to a department’s total. When a report didn’t match the source records, I traced the discrepancy with SQL and verified the fix with integration tests.</p>
           </div>
-        </div>
-
-        <div class="feature-grid">
-          <div class="feature-item">
-            <h4>Map-First Exploration</h4>
-            <p>Users can browse content in lists or jump straight into a full-screen map with tappable pins for places and stations.</p>
+        </article>
+        <article>
+          <div class="when">Jul 2017 – Apr 2025<span>Beijing, China</span></div>
+          <div>
+            <h3>Beijing Zongheng Shengshi Software</h3>
+            <p class="job">Backend Software Engineer</p>
+            <p>I built and maintained services for 12 hospitals, each with its own database. Across projects, I developed 20+ REST endpoints and contributed to at least five service integrations.</p>
+            <p>When patient records and medication searches loaded slowly, I traced the delays to repeated database calls and inefficient SQL. Rewriting queries, tuning indexes, and caching lookups in Redis cut execution time for selected queries by about 30–50%.</p>
+            <details class="more"><summary>Hospital systems <svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <h4>Digital Healthcare Platform</h4>
+              <p>I built Java and Spring APIs for clinicians to review patient records, issue electronic prescriptions, and schedule remote consultations. I preserved existing request and response formats so hospitals could keep their client applications.</p>
+              <h4>Hospital Medication Management System</h4>
+              <p>I built Python and Flask APIs for medication searches and updates. When multiple products shared a name, staff could compare the results and update only the record they selected.</p>
+            </details>
           </div>
-          <div class="feature-item">
-            <h4>Hybrid Audio Playback</h4>
-            <p>The app supports both live radio streams and bundled offline tracks, with background playback and a persistent mini player.</p>
-          </div>
-          <div class="feature-item">
-            <h4>Personalized Pins</h4>
-            <p>Users can save favorites, revisit recents, attach photos or videos to pins, and let the first attachment become the pin thumbnail.</p>
-          </div>
-          <div class="feature-item">
-            <h4>Persistent Customization</h4>
-            <p>Map style, custom pins, category changes, and per-pin sound selections are saved across launches for a more personal experience.</p>
-          </div>
-        </div>
-
-        <div class="stack-block">
-          <p class="meta-title">Core stack</p>
-          <div class="chips" aria-label="Technology stack for RadioAtlas">
-            <span>Swift</span>
-            <span>SwiftUI</span>
-            <span>MapKit</span>
-            <span>AVFoundation</span>
-            <span>AVKit</span>
-            <span>PhotosUI</span>
-            <span>Alamofire</span>
-            <span>UserDefaults Persistence</span>
-          </div>
-        </div>
-
-        <div class="goal-box">
-          <p class="meta-title">Why this project matters</p>
-          <p>
-            RadioAtlas reflects how I approach product building end to end: I designed a map-first workflow,
-            implemented streaming and local audio playback, built persistence for favorites, recents, and media,
-            and focused on polish through onboarding, settings, accessibility, and resilient playback behavior.
-          </p>
-        </div>
+        </article>
       </div>
     </section>
-
-    <section id="about" class="section reveal">
-      <div class="section-title">
-        <h2>About</h2>
-        <p class="muted">A quick intro.</p>
+    <section id="about" class="wrap block ruled about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">About me</h2>
+        <p>I’m Jingyu Huang, and I go by Jeremy. I spent nearly eight years building backend software in Beijing before moving to Chicago for my master’s in computer science.</p>
+        <p>I’m especially interested in what happens when a connection drops or a save fails. At Super Amplify, that meant helping an agent resume its original task. In NoteMap AI, it meant keeping someone’s notes intact.</p>
       </div>
-
-      <div class="card card--wide">
-        <p>
-          Hi! I’m Jingyu Huang (Alex), a Computer Science master’s student at the University of Chicago,
-          expected to graduate in December 2026. I bring backend engineering experience to AI-powered product development:
-          from enterprise APIs and data systems to native agent workflows and evidence-grounded mobile apps.
-        </p>
-
-        <ul class="bullets">
-          <li><b>Skills:</b> Swift / SwiftUI / Python / Java / REST APIs / SQL / AWS / AI agents / retrieval-augmented generation</li>
-          <li><b>Interests:</b> AI Engineering, Backend Systems, Native Apps, Full-Stack Development</li>
-          <li><b>Recent work:</b> Super Amplify agent systems and the NoteMap AI iOS app</li>
-        </ul>
+      <div class="schools">
+        <h3>Education</h3>
+        <h4>University of Chicago</h4>
+        <p>MS in Computer Science<time datetime="2026-12">December 2026</time></p>
+        <h4>Central South University</h4>
+        <p>BE in Transportation Equipment and Control Engineering<time datetime="2017-06">June 2017</time></p>
       </div>
     </section>
-
-    <section id="contact" class="section reveal">
-      <div class="section-title">
-        <h2>Contact</h2>
-        <p class="muted">Let’s connect.</p>
-      </div>
-
-      <div class="card card--wide">
-        <p>📮 Email: <a href="mailto:jyhuang28@uchicago.edu">jyhuang28@uchicago.edu</a></p>
-        <p>🔗 LinkedIn: <a href="https://linkedin.com/in/jingyuhuang28" target="_blank" rel="noreferrer">linkedin.com/in/jingyuhuang28</a></p>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap block">
+        <h2 id="contact-title">Get in touch</h2>
+        <p>I’m looking for engineering roles in iOS and macOS development, backend and cloud services, or AI agent systems.</p>
+        <div class="email-line">
+          <a href="mailto:jyhuang28@uchicago.edu">jyhuang28@uchicago.edu</a>
+          <button class="round copy" type="button" hidden aria-label="Copy email address" title="Copy email address"><svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg></button>
+          <span role="status"></span>
+        </div>
       </div>
     </section>
   </main>
-
-  <footer class="container footer reveal">
-    <p>© <span id="year"></span> Jingyu Huang</p>
+  <footer class="wrap">
+    <p>© <span id="year">2026</span> Jingyu (Jeremy) Huang</p>
+    <div><a href="https://github.com/ylwhale" target="_blank" rel="noopener noreferrer"><svg class="icon github" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+    <a href="https://www.linkedin.com/in/jingyuhuang28/" target="_blank" rel="noopener noreferrer"><svg class="icon linkedin" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></div>
   </footer>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener("click", (e) => {
-        const id = a.getAttribute("href");
-        const target = document.querySelector(id);
-        if (!target) return;
-        e.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    });
-
-    const els = document.querySelectorAll(".reveal");
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    els.forEach(el => io.observe(el));
-
-    const menuBtn = document.getElementById("menuBtn");
-    const siteNav = document.getElementById("siteNav");
-    const navBackdrop = document.getElementById("navBackdrop");
-
-    function setMenuOpen(open) {
-      siteNav.classList.toggle("is-open", open);
-      menuBtn.setAttribute("aria-expanded", String(open));
-      navBackdrop.hidden = !open;
-      document.body.classList.toggle("menu-open", open);
-    }
-
-    menuBtn.addEventListener("click", () => {
-      const open = menuBtn.getAttribute("aria-expanded") !== "true";
-      setMenuOpen(open);
-    });
-
-    navBackdrop.addEventListener("click", () => setMenuOpen(false));
-
-    siteNav.querySelectorAll("a").forEach(a => {
-      a.addEventListener("click", () => setMenuOpen(false));
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 720) setMenuOpen(false);
-    });
-  </script>
+  <dialog id="case-study" aria-labelledby="case-title">
+    <div class="dialog-head"><h2 id="case-title"></h2><button class="round" aria-label="Close project" type="button" autofocus><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="content"></div>
+  </dialog>
 </body>
 </html>

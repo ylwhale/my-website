@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 432" fill="none">
+  <defs>
+    <linearGradient id="bg" x2=".9" y2="1"><stop stop-color="#d6f3ff"/><stop offset=".52" stop-color="#a8d8ff"/><stop offset="1" stop-color="#89bafb"/></linearGradient>
+    <linearGradient id="rim"><stop stop-color="#8e9da9"/><stop offset=".022" stop-color="#fff"/><stop offset=".28" stop-color="#aeb8c7"/><stop offset=".68" stop-color="#77889a"/><stop offset="1" stop-color="#e1e7ef"/></linearGradient>
+    <pattern id="blocks" width="88" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="88" height="70" fill="#edf0ec"/><path stroke="#fff" stroke-width="4" d="M22 0v70M44 0v70M66 0v70M0 35h88"/><path stroke="#fff" stroke-width="9" d="M0 0v70h88V0z"/></pattern>
+    <pattern id="large" width="180" height="148" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path stroke="white" stroke-width="8" d="M0 0v148h180V0zM0 75h180M45 0v148m45-148v148m45-148v148"/></pattern>
+    <filter id="shadow" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="6" dy="16" stdDeviation="17" flood-color="#10406c" flood-opacity=".3"/></filter>
+    <filter id="soft" x="-50%" y="-50%" width="220%" height="240%"><feDropShadow dy="5" stdDeviation="5" flood-color="#00355d" flood-opacity=".18"/></filter>
+    <clipPath id="screen"><rect x="17" y="17" width="310" height="632" rx="44"/></clipPath>
+    <g id="pin" filter="url(#soft)"><path d="M0 0C-3-8-24-20-24-37a24 24 0 0 1 48 0C24-20 3-8 0 0" fill="currentColor" stroke="white" stroke-width="3"/><path d="M-8-47H8v20H-8z" stroke="white" stroke-width="2.5" stroke-linejoin="round"/><path d="M-4-41h8m-8 5h6" stroke="white" stroke-width="2.5" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="432" fill="url(#bg)"/>
+  <g opacity=".44"><path d="M-10 348L-10-10H710L586 94L498 136L454 201L382 204L401 250L230 292L180 359L80 389L-30 486" fill="#d6e5f9"/><path d="M-23 32L195-50L182 65L46 125L-23 95M670 364l130-64v133H541Z" fill="#95dec9"/><path fill="url(#large)" d="M0 0h760v432H0z" opacity=".79"/><path d="M-30 302Q181 264 272 182T684-25M568 540C526 409 626 248 787 209" stroke="white" stroke-width="13"/></g>
+  <g transform="translate(243,47) rotate(-10 172 310)">
+    <rect x="-3" y="125" width="350" height="35" rx="5" fill="#414f64"/>
+    <rect x="-3" y="186" width="350" height="55" rx="5" fill="#414f64"/>
+    <rect x="-3" y="252" width="350" height="56" rx="5" fill="#414f64"/>
+    <rect width="344" height="666" rx="61" fill="url(#rim)" filter="url(#shadow)" stroke="#26303f" stroke-width="2"/>
+    <rect x="4" y="4" width="336" height="658" rx="57" fill="#080b10"/>
+    <g clip-path="url(#screen)">
+      <rect x="17" y="17" width="310" height="632" fill="#fbfcfe"/>
+      <g font-family="Arial, sans-serif" fill="#111827" font-weight="bold"><text x="49" y="46" font-size="15">9:41</text><text x="34" y="103" font-size="30" letter-spacing="-1.25">NoteMap AI</text></g>
+      <g fill="#101216"><rect x="126" y="26" width="93" height="26" rx="13"/><circle fill="#172438" cx="205" cy="39" r="5"/><path d="M239 45v-4h3v4zm5 0v-7h3v7zm5 0V35h3v10zm5 0V32h3v13zM261 36q8-7 16 0l-8 9z"/><rect x="281" y="34" width="18" height="10" rx="3"/></g>
+      <circle cx="292" cy="92" r="15" fill="#1673f8"/><path d="M292 85v14m-7-7h14" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="15" y="121" width="314" height="490" fill="url(#blocks)"/><path d="M11 178l76-25 26 69-79 25zM178 336l46-16 15 40-46 16zM145 118l20 52 74-21-6-45" fill="#b9dfb9"/>
+      <path d="M225 113L251 171Q262 196 237 220T237 302L270 382L346 422V120" fill="#a9dffe" stroke="#c9e9c5" stroke-width="10"/>
+      <path d="M11 266L239 190M65 116L155 380M201 121L218 170Q228 195 213 233T241 398" stroke="white" stroke-width="10"/><path d="M201 121L218 170Q228 195 213 233T241 398" stroke="#ffdf90" stroke-width="5"/>
+      <use href="#pin" x="82" y="231" color="#ff7547"/><use href="#pin" x="203" y="282" color="#2871f8"/><use href="#pin" x="129" y="351" color="#7557de"/>
+      <circle cx="161" cy="224" r="17" fill="#2f80ff" opacity=".22"/><circle cx="161" cy="224" r="8" fill="#2f80ff" stroke="#fff" stroke-width="2.5"/>
+      <rect x="27" y="370" width="290" height="135" rx="23" fill="#fff" filter="url(#soft)"/><rect x="145" y="380" width="52" height="4" rx="2" fill="#cbd0d7"/>
+      <text x="47" y="414" fill="#152a47" font-family="Arial, sans-serif" font-size="20" font-weight="bold">Nearby notes</text>
+    </g>
+  </g>
+</svg>
