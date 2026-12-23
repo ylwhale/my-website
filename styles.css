@@ -41,24 +41,14 @@ img{display:block;max-width:100%;height:auto}
 .round:disabled{color:#a7b1c1;border-color:#e4e8ee}
 /* Navigation */
 .mast{position:sticky;top:0;background:#fff;z-index:10;border-bottom:1px solid #e8edf5}
-.mast-inner,nav,.resumes summary,.resume-list a,.actions,.actions a,.city,.section-head,.controls,.source,footer,footer div,footer a,.email-line,.dialog-head{display:flex;align-items:center}
+.mast-inner,nav,.actions,.actions a,.city,.section-head,.controls,.source,footer,footer div,footer a,.email-line,.dialog-head{display:flex;align-items:center}
 .mast-inner{min-height:var(--mast);gap:clamp(1.4rem,3.3vw,3.1rem)}
 .mark{font-size:2rem;line-height:1;font-weight:700;letter-spacing:-.09em;margin-right:auto}
 .mark span{color:var(--blue);margin-left:.04em}
 nav{gap:clamp(1.6rem,2.9vw,2.6rem);font-size:.975rem}
 nav a{padding:.6rem 0;color:#28344a}
 nav a[aria-current]{color:var(--blue)}
-.resumes{position:relative}
-.resumes summary,.primary{border-radius:10px;font-weight:700;line-height:1.25}
-.resumes summary{padding:.64rem .94rem;gap:.5rem;border:1px solid #ccd4e3;font-size:.95rem;background:white}
-.resumes summary .down{width:1rem;height:1rem}
-.resumes[open] .down{transform:rotate(180deg)}
-.resumes summary:hover,.resumes[open] summary{background:#f5f8ff;color:var(--deep);border-color:#b3c7f9}
-.resume-list{position:absolute;right:0;top:calc(100% + .75rem);min-width:15.5rem;padding:.65rem;border:1px solid var(--edge);border-radius:14px;background:#fff;box-shadow:0 14px 45px #0f22401c}
-.resume-list p{padding:.25rem .7rem .5rem;font-size:.86rem;color:var(--soft)}
-.resume-list a{padding:.6rem .7rem;gap:.65rem;border-radius:7px;font-weight:700}
-.resume-list a:hover{background:#edf3ff}
-.resume-list .icon{color:var(--blue);width:1.15rem}
+.primary{border-radius:10px;font-weight:700;line-height:1.25}
 /* Intro */
 .hero{position:relative;background:radial-gradient(ellipse 50% 95% at 81% 45%,#e4edff 0%,#f2f7ff 46%,transparent 99%),linear-gradient(110deg,#fff,#f9fbff);border-bottom:1px solid #e4eaf5;isolation:isolate}
 .hero::before{content:"";position:absolute;z-index:-1;inset:0 0 0 45%;background:url("assets/contours.svg") no-repeat center/100% 100%;mask-image:linear-gradient(90deg,transparent,#000 36%);pointer-events:none}
@@ -66,7 +56,7 @@ nav a[aria-current]{color:var(--blue)}
 .city{font-size:.96rem;line-height:1.35;color:var(--copy);margin-bottom:1.25rem}
 .city{gap:.42rem}
 .city .icon{width:1.1rem;height:1.1rem}
-h1{font-size:clamp(3.3rem,6.35vw,5.5rem);line-height:1.04;letter-spacing:-.061em;word-spacing:.04em;margin-left:-.035em}
+h1{font-size:clamp(2.15rem,4.65vw,3.875rem);line-height:1.1;letter-spacing:-.055em;word-spacing:.04em;margin-left:-.035em}
 .role{font-weight:700;font-size:clamp(1.9rem,2.95vw,2.65rem);letter-spacing:-.045em;line-height:1.17;color:var(--blue);margin-top:.43rem}
 .profile{font-size:clamp(1.125rem,1.42vw,1.25rem);line-height:1.57;max-width:29.2em;margin-top:1.2rem;letter-spacing:-.012em}
 .actions{margin-top:1.9rem;gap:1.85rem;flex-wrap:wrap}
@@ -74,8 +64,8 @@ h1{font-size:clamp(3.3rem,6.35vw,5.5rem);line-height:1.04;letter-spacing:-.061em
 .actions .primary{padding:.91rem 1.3rem;background:var(--blue);color:#fff;box-shadow:0 3px 6px #1246c314}
 .actions .primary:hover{background:var(--deep)}
 .actions .github,.actions .linkedin{width:1.35rem;height:1.35rem}
-.portrait{--frame:6px;--corner:22px;width:min(27vw,22rem);aspect-ratio:1;border-radius:calc(var(--corner) + var(--frame));padding:var(--frame);background:#fff;justify-self:center;box-shadow:0 15px 38px #22497f24,0 2px 6px #11255312}
-.portrait img{width:100%;height:100%;border-radius:var(--corner);object-fit:cover;object-position:50% 36%}
+.portrait{width:170px;aspect-ratio:1;border-radius:22px;justify-self:center;box-shadow:0 18px 60px rgba(17,24,39,.12)}
+.portrait img{width:100%;height:100%;border-radius:inherit;border:1px solid rgba(17,24,39,.10);object-fit:cover;object-position:center}
 /* Projects */
 .block{padding-block:4.5rem}
 .projects{padding-top:3.2rem}
@@ -103,15 +93,34 @@ details[open] .plus{transform:rotate(45deg)}
   .enhanced .project:hover .cover{transform:scale(1.025)}
   .enhanced .project:hover h3{color:var(--blue)}
 }
-dialog{padding:0;border:0;border-radius:20px;width:min(38rem,100% - 2rem);max-height:85dvh;overscroll-behavior:contain;color:var(--ink);box-shadow:0 24px 100px #0e25424d}
+dialog{scrollbar-width:thin;scrollbar-color:#becce2 transparent;padding:0;border:0;border-radius:20px;width:min(43rem,100% - 2rem);max-height:88vh;max-height:88dvh;overscroll-behavior:contain;color:var(--ink);box-shadow:0 24px 100px #0e25424d}
 dialog::backdrop{background:#0c172d80;backdrop-filter:blur(5px)}
 html:has(dialog[open]){overflow:hidden}
-.dialog-head{padding:1.2rem 1.7rem;position:sticky;top:0;border-bottom:1px solid var(--edge);background:white}
+.dialog-head{padding:1.2rem 1.7rem;position:sticky;top:0;z-index:1;border-bottom:1px solid var(--edge);background:white}
 .dialog-head h2{font-size:1.75rem}
 .content{padding:1.35rem 1.7rem 1.8rem}
 .study h4,.more h4,.schools h4{margin:1.4rem 0 .45rem}
 .study img{border-radius:9px;margin-top:1rem}
 .content h4:first-child,.content img:first-child{margin-top:0}
+.study{overflow-wrap:anywhere}
+.study h4{line-height:1.32}
+.study code{font: .92em/1.4 ui-monospace,"SFMono-Regular",Consolas,monospace;color:#1b448a}
+.study strong{color:var(--ink)}
+.study .finding{margin-top:1.25rem;padding:.9rem 1rem;background:#f3f7ff;border-radius:10px}
+.finding strong{display:block;margin-bottom:.18rem}
+.evaluation{width:100%;table-layout:fixed;border-collapse:collapse;margin:.5rem 0 1rem;text-align:left;font-size:.96rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.evaluation caption{text-align:left;color:var(--soft);padding-bottom:.65rem;font-size:.9rem}
+.evaluation :is(th,td){padding:.7rem .55rem;vertical-align:top;border-bottom:1px solid var(--edge)}
+.evaluation thead{background:#f3f7ff;color:var(--deep)}
+.evaluation th:first-child{width:39%}
+.evaluation small{display:block;font-size:.9rem;color:var(--soft);font-weight:400}
+.evaluation td{font-weight:700}
+.evaluation td:last-child{color:var(--deep)}
+@media(max-width:30rem){
+  .evaluation{font-size:.89rem}
+  .evaluation :is(th,td){padding:.6rem .26rem}
+  .evaluation small{font-size:.83rem}
+}
 .source{margin-top:1rem;font-size:1rem}
 /* Professional background */
 .ruled{border-top:1px solid var(--edge)}
@@ -142,7 +151,6 @@ footer p,footer a{font-size:.94rem}
 @media(max-width:65rem){
   :root{--gap:1.15rem;--pad:5vw}
   .project-copy{padding:1.1rem}
-  .portrait{width:min(32vw,21rem)}
   .actions{gap:1.25rem}
   .project h3{font-size:1.32rem}
   .intro-text{min-width:0}
@@ -163,8 +171,6 @@ footer p,footer a{font-size:.94rem}
   :root{--pad:6vw;--mast:4.2rem;--gap:1rem}
   .mast-inner{gap:.85rem;flex-wrap:wrap;padding-block:.65rem}
   .mark{font-size:1.82rem}
-  .resumes summary{padding:.6rem .82rem;font-size:.93rem}
-  .resume-list{right:-3.25rem}
   .mast button.menu{display:grid;width:2.5rem;height:2.5rem;border-color:transparent}
   nav{order:4;width:100%;justify-content:space-between;gap:.4rem;font-size:.91rem}
   .mast button.menu .icon{width:1.5rem;height:1.5rem}
@@ -174,8 +180,8 @@ footer p,footer a{font-size:.94rem}
   .introduction{position:relative;display:block;padding-block:2.85rem}
   .hero::before{inset:0 0 50% 34%;mask-image:linear-gradient(90deg,transparent,#000 60%),linear-gradient(#000 50%,transparent);mask-composite:intersect}
   .hero{background:radial-gradient(ellipse 55% 58% at 86% 23%,#e4edff,transparent),linear-gradient(110deg,#fff,#f7faff)}
-  .portrait{position:absolute;top:2.6rem;right:0;width:clamp(6.2rem,22vw,9.8rem);--frame:3px;--corner:10px;box-shadow:0 5px 20px #14316c1a}
-  h1{font-size:clamp(1.85rem,8.2vw,3.6rem);max-width:74%}
+  .portrait{position:absolute;top:2.6rem;right:0;width:clamp(6.2rem,22vw,140px);border-radius:13%;box-shadow:0 9px 30px rgba(17,24,39,.12)}
+  h1{font-size:clamp(1.6rem,8vw,3.4rem);max-width:69%;text-wrap:wrap}
   .role{font-size:clamp(1.28rem,5.15vw,2.35rem);margin-top:.4rem}
   .city{font-size:.83rem;margin-bottom:1rem}
   .city{gap:.28rem}
@@ -215,7 +221,7 @@ footer p,footer a{font-size:.94rem}
   .portrait{width:24vw;top:2.96rem}
 }
 @media(max-width:22.5rem){
-  h1{font-size:8.35vw}
+  h1{font-size:8vw}
   .portrait{width:23vw;top:2.8rem}
   .introduction{padding-block:2.1rem}
   .city{font-size:.75rem}
@@ -224,5 +230,8 @@ footer p,footer a{font-size:.94rem}
   .actions a:not(.primary) .icon{width:1.4rem;height:1.4rem}
   .controls .round{width:2.15rem;height:2.15rem}
   .section-head h2{font-size:1.35rem}
+  .dialog-head,.content{padding:1rem .95rem}
+  .evaluation{font-size:.86rem}
+  .evaluation small{font-size:.8rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

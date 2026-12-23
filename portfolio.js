@@ -2,7 +2,6 @@
 
 const mast = document.querySelector(".mast");
 const menu = mast.querySelector("button.menu");
-const resumes = mast.querySelector(".resumes");
 const navLinks = [...mast.querySelectorAll("nav a")];
 const compact = matchMedia("(max-width:46rem)");
 const reducedMotion = matchMedia("(prefers-reduced-motion:reduce)");
@@ -13,28 +12,19 @@ function showMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
   menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   menu.querySelector("use").setAttribute("href", open ? "#i-close" : "#i-menu");
-  if (open) {
-    resumes.open = false;
-    navLinks[0].focus({preventScroll:true});
-  }
+  if (open) navLinks[0].focus({preventScroll:true});
 }
 menu.addEventListener("click", () => showMenu(!mast.classList.contains("nav-open")));
 compact.addEventListener("change", () => showMenu(false));
-resumes.addEventListener("toggle", () => { if (resumes.open) showMenu(false); });
 document.addEventListener("click", event => {
-  if (!resumes.contains(event.target) || event.target.closest("a")) resumes.open = false;
   if (!menu.contains(event.target)) showMenu(false);
 });
 document.addEventListener("focusin", event => {
   if (!mast.contains(event.target)) showMenu(false);
-  if (!resumes.contains(event.target)) resumes.open = false;
 });
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape") return;
-  if (resumes.open) {
-    resumes.open = false;
-    resumes.querySelector("summary").focus();
-  } else if (mast.classList.contains("nav-open")) {
+  if (mast.classList.contains("nav-open")) {
     showMenu(false);
     menu.focus();
   }
