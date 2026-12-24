@@ -99,7 +99,7 @@ html:has(dialog[open]){overflow:hidden}
 .dialog-head{padding:1.2rem 1.7rem;position:sticky;top:0;z-index:1;border-bottom:1px solid var(--edge);background:white}
 .dialog-head h2{font-size:1.75rem}
 .content{padding:1.35rem 1.7rem 1.8rem}
-.study h4,.more h4,.schools h4{margin:1.4rem 0 .45rem}
+.study h4,.more h4{margin:1.4rem 0 .45rem}
 .study img{border-radius:9px;margin-top:1rem}
 .content h4:first-child,.content img:first-child{margin-top:0}
 .study{overflow-wrap:anywhere}
@@ -135,9 +135,13 @@ html:has(dialog[open]){overflow:hidden}
 .more p{margin-top:.75rem}
 .about{display:grid;grid-template-columns:1.3fr 1fr;gap:10%}
 .about h2{margin-bottom:1.3rem}
-.schools{padding-top:.5rem}
+.schools{padding-top:.5rem;container-type:inline-size}
 .schools time{display:block;font-size:.92rem;color:var(--soft);margin-top:.12rem}
-.schools h4{margin-bottom:.2rem}
+.school-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;margin:1.4rem 0 .2rem}
+.school-heading span{font-size:.92rem;line-height:1.3;color:var(--soft)}
+@container (max-width:21rem){
+  .school-heading{flex-direction:column}
+}
 .contact{background:#f3f7ff;border-block:1px solid var(--edge)}
 .contact p{max-width:38rem;margin:1rem 0;font-size:1.15rem}
 .email-line{gap:.6rem;flex-wrap:wrap;color:var(--deep)}
