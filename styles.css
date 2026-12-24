@@ -64,7 +64,7 @@ h1{font-size:clamp(2.15rem,4.65vw,3.875rem);line-height:1.1;letter-spacing:-.055
 .actions .primary{padding:.91rem 1.3rem;background:var(--blue);color:#fff;box-shadow:0 3px 6px #1246c314}
 .actions .primary:hover{background:var(--deep)}
 .actions .github,.actions .linkedin{width:1.35rem;height:1.35rem}
-.portrait{width:200px;aspect-ratio:1;border-radius:13%;justify-self:center;box-shadow:0 18px 60px rgba(17,24,39,.12)}
+.portrait{width:220px;aspect-ratio:1;border-radius:13%;justify-self:center;box-shadow:0 18px 60px rgba(17,24,39,.12)}
 .portrait img{width:100%;height:100%;border-radius:inherit;border:1px solid rgba(17,24,39,.10);object-fit:cover;object-position:center}
 /* Projects */
 .block{padding-block:4.5rem}
@@ -180,7 +180,7 @@ footer p,footer a{font-size:.94rem}
   .introduction{position:relative;display:block;padding-block:2.85rem}
   .hero::before{inset:0 0 50% 34%;mask-image:linear-gradient(90deg,transparent,#000 60%),linear-gradient(#000 50%,transparent);mask-composite:intersect}
   .hero{background:radial-gradient(ellipse 55% 58% at 86% 23%,#e4edff,transparent),linear-gradient(110deg,#fff,#f7faff)}
-  .portrait{position:absolute;top:2.6rem;right:-1.5vw;width:min(26vw,164px);box-shadow:0 9px 30px rgba(17,24,39,.12)}
+  .portrait{position:absolute;top:2.6rem;right:-2.25vw;width:min(27.5vw,180px);box-shadow:0 9px 30px rgba(17,24,39,.12)}
   h1{font-size:clamp(1.6rem,8vw,3.4rem);max-width:69%;text-wrap:wrap}
   .role{font-size:clamp(1.28rem,5.15vw,2.35rem);margin-top:.4rem}
   .city{font-size:.83rem;margin-bottom:1rem}
@@ -222,7 +222,7 @@ footer p,footer a{font-size:.94rem}
 }
 @media(max-width:22.5rem){
   h1{font-size:8vw}
-  .portrait{width:25vw;top:2.8rem}
+  .portrait{width:26.5vw;top:2.8rem}
   .introduction{padding-block:2.1rem}
   .city{font-size:.75rem}
   .actions{gap:.75rem}
