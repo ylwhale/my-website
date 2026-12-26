@@ -42,9 +42,7 @@ img{display:block;max-width:100%;height:auto}
 /* Navigation */
 .mast{position:sticky;top:0;background:#fff;z-index:10;border-bottom:1px solid #e8edf5}
 .mast-inner,nav,.actions,.actions a,.city,.section-head,.controls,.source,footer,footer div,footer a,.email-line,.dialog-head{display:flex;align-items:center}
-.mast-inner{min-height:var(--mast);gap:clamp(1.4rem,3.3vw,3.1rem)}
-.mark{font-size:2rem;line-height:1;font-weight:700;letter-spacing:-.09em;margin-right:auto}
-.mark span{color:var(--blue);margin-left:.04em}
+.mast-inner{min-height:var(--mast);justify-content:flex-end}
 nav{gap:clamp(1.6rem,2.9vw,2.6rem);font-size:.975rem}
 nav a{padding:.6rem 0;color:#28344a}
 nav a[aria-current]{color:var(--blue)}
@@ -173,8 +171,7 @@ footer p,footer a{font-size:.94rem}
 }
 @media(max-width:46rem){
   :root{--pad:6vw;--mast:4.2rem;--gap:1rem}
-  .mast-inner{gap:.85rem;flex-wrap:wrap;padding-block:.65rem}
-  .mark{font-size:1.82rem}
+  .mast-inner{padding-block:.65rem}
   .mast button.menu{display:grid;width:2.5rem;height:2.5rem;border-color:transparent}
   nav{order:4;width:100%;justify-content:space-between;gap:.4rem;font-size:.91rem}
   .mast button.menu .icon{width:1.5rem;height:1.5rem}
